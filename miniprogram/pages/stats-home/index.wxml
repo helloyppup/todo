@@ -1,0 +1,6 @@
+<block wx:if="{{subpackageReady}}">
+  <charts-panel />
+</block>
+<block wx:else>
+  <view style="padding:40rpx 0;text-align:center;color:#888">加载图表模块中…</view>
+</block>

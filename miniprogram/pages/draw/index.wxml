@@ -1,0 +1,16 @@
+<view style="padding:24rpx">
+  <button type="primary" bindtap="onDraw" loading="{{loading}}">按权重抽取一个事件</button>
+  
+  <!-- 简单显示抽取结果（确认后会创建会话） -->
+  <block wx:if="{{pick}}">
+    <view style="margin-top:24rpx;padding:16rpx;border:1px solid #eee;border-radius:12rpx">
+      <view style="font-size:32rpx;font-weight:600">{{pick.title}}</view>
+      <view style="margin-top:6rpx;color:#666">标签：{{pick.tagName}}；权重：{{pick.weight}}</view>
+      <view>
+  <text>会话时长 (分钟)：</text>
+  <input type="number" value="{{durationMin}}" bindinput="onDurationInput" />
+</view>
+      <button style="margin-top:12rpx" type="primary" bindtap="confirmStart">确认开启（{{durationMin}} 分钟）</button>
+    </view>
+  </block>
+</view>

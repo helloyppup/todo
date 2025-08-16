@@ -1,0 +1,4 @@
+<view style="padding:40rpx 0;text-align:center;color:#888">
+  正在加载图表模块…
+  <charts-panel/>
+</view>

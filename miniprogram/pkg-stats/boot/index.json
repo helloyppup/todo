@@ -1,0 +1,10 @@
+{
+    "navigationBarTitleText": "统计",
+    "usingComponents": {
+      "charts-panel": "/pkg-stats/components/stats/index"
+    },
+    "componentPlaceholder": {
+      "charts-panel": "view"     
+    }
+  }
+  

@@ -1,0 +1,59 @@
+{
+  "pages": [
+    "pages/events/index",
+    "pages/active/index",
+    "pages/draw/index",
+    "pages/me/index",
+    "pages/stats-home/index",
+    "pages/event-form/index"
+  ],
+  "subpackages": [
+    { "root": "pkg-stats", 
+     "pages": ["boot/index", "components/stats/index"] }
+  ],
+
+  "window": {
+    "backgroundColor": "#F6F6F6",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#F6F6F6",
+    "navigationBarTitleText": "todo",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#111111",
+    "backgroundColor": "#fafafa",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/events/index",
+        "text": "事件"
+      },
+      {
+        "pagePath": "pages/draw/index",
+        "text": "抽取"
+      },
+      {
+        "pagePath": "pages/active/index",
+        "text": "进行中"
+      },
+      {
+        "pagePath": "pages/stats-home/index",
+        "text": "统计"
+      },
+      {
+        "pagePath": "pages/me/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "preloadRule": {
+      "pages/stats-home/index":{
+          "network": "all",
+          "packages": ["pkg-stats"]
+      }
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,54 @@
+<!-- 事件列表页：显示概率与 tag 颜色，并提供新增/编辑入口 -->
+
+<view style="padding:24rpx">
+
+<!-- 顶部工具栏：左侧显示总权重，右侧“新增事件”按钮 -->
+<view style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16rpx">
+  <view style="font-size:24rpx;color:#666">
+    在架总权重：{{totalWeight}}
+  </view>
+  <button size="mini" type="primary" bindtap="goCreate">新增事件</button>
+</view>
+
+<!-- 加载态 -->
+<block wx:if="{{loading}}">
+  正在加载...
+</block>
+
+<!-- 空态 -->
+<block wx:elif="{{list.length === 0}}">
+  暂无在架事件，请先点击右上角「新增事件」
+</block>
+
+<!-- 列表 -->
+<block wx:else>
+  <block wx:for="{{list}}" wx:key="_id">
+    <!-- 用 tag 颜色做左侧色条 -->
+    <view style="padding:16rpx 0;border-bottom:1px solid #eee;display:flex;gap:16rpx;">
+      <!-- 左侧颜色条 -->
+      <view style="width:8rpx;background:{{item.tagColor}};border-radius:4rpx;"></view>
+
+      <!-- 右侧内容 -->
+      <view style="flex:1">
+        <!-- 标题 + 权重 -->
+        <view style="display:flex;align-items:baseline;gap:12rpx;flex-wrap:wrap">
+          <text style="font-size:32rpx;font-weight:600">{{item.title}}</text>
+          <text style="font-size:24rpx;color:#888">权重：{{item.weight}}</text>
+          <text style="font-size:24rpx;color:#444">概率：{{item.probPctText}}</text>
+        </view>
+
+        <!-- 标签名（带颜色圆点） -->
+        <view style="margin-top:6rpx;display:flex;align-items:center;gap:8rpx">
+          <view style="width:16rpx;height:16rpx;border-radius:50%;background:{{item.tagColor}}"></view>
+          <text style="font-size:24rpx;color:#666">{{item.tagName}}</text>
+        </view>
+
+        <!-- 行尾操作：编辑 -->
+        <view style="margin-top:8rpx">
+          <button size="mini" bindtap="goEdit" data-id="{{item._id}}">编辑</button>
+        </view>
+      </view>
+    </view>
+  </block>
+</block>
+</view>

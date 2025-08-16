@@ -1,0 +1,16 @@
+<view style="padding:24rpx">
+  <block wx:if="{{!session}}">
+    <view>当前没有进行中的会话</view>
+  </block>
+
+  <block wx:else>
+    <view style="font-size:32rpx;font-weight:600">{{session.title}}</view>
+    <view style="margin-top:6rpx;color:#666">标签：{{session.tagName}}</view>
+    <view style="margin-top:12rpx;font-size:28rpx">
+      剩余时间：{{remainText}}
+    </view>
+    <view style="margin-top:16rpx">
+      <button type="warn" size="mini" bindtap="endNow">提前结束</button>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,67 @@
+<view style="padding:24rpx">
+    
+<!-- 顶部控制区：范围 + 维度 -->
+<view style="display:flex;gap:16rpx;margin-bottom:16rpx;flex-wrap:wrap">
+  <picker mode="selector" range="{{rangeOptions}}" value="{{rangeIndex}}" bindchange="onPickRange">
+    <view style="border:1px solid #ddd;border-radius:10rpx;padding:12rpx 16rpx">
+      范围：{{rangeOptions[rangeIndex]}}
+    </view>
+  </picker>
+
+  <picker mode="selector" range="{{groupOptions}}" value="{{groupIndex}}" bindchange="onPickGroup">
+    <view style="border:1px solid #ddd;border-radius:10rpx;padding:12rpx 16rpx">
+      维度：{{groupOptions[groupIndex]}}
+    </view>
+  </picker>
+
+  <button size="mini" type="primary" bindtap="loadStats">刷新</button>
+</view>
+
+<!-- 概览 -->
+<view style="margin-bottom:12rpx;color:#666">统计总时长：{{totalMin}} 分钟</view>
+
+<!-- 柱状图：按天分钟数 -->
+<view style="height:420rpx;margin-bottom:24rpx">
+  <!-- ec 为配置对象，lazyLoad 让我们手动初始化 -->
+  <ec-canvas id="bar" canvas-id="bar" ec="{{barEc}}"></ec-canvas>
+</view>
+
+<!-- 饼图：按标签/事件分钟占比 -->
+<view style="height:420rpx;margin-bottom:24rpx">
+  <ec-canvas id="pie" canvas-id="pie" ec="{{pieEc}}"></ec-canvas>
+</view>
+
+<!-- 分组统计列表（分钟） -->
+<view style="border:1px solid #eee;border-radius:12rpx;overflow:hidden;margin-bottom:16rpx">
+  <view style="background:#fafafa;padding:12rpx 16rpx;color:#333">
+    {{groupText}}用时（分钟）
+  </view>
+  <block wx:if="{{byGroup.length === 0}}">
+    <view style="padding:16rpx;color:#999">暂无数据</view>
+  </block>
+  <block wx:else>
+    <block wx:for="{{byGroup}}" wx:key="name">
+      <view style="display:flex;justify-content:space-between;padding:12rpx 16rpx;border-top:1px solid #f2f2f2">
+        <text>{{index + 1}}. {{item.name}}</text>
+        <text style="color:#666">{{item.min}}</text>
+      </view>
+    </block>
+  </block>
+</view>
+
+<!-- 按天时序（文字版） -->
+<view style="border:1px solid #eee;border-radius:12rpx;overflow:hidden">
+  <view style="background:#fafafa;padding:12rpx 16rpx;color:#333">按天时序（分钟）</view>
+  <block wx:if="{{series.length === 0}}">
+    <view style="padding:16rpx;color:#999">暂无数据</view>
+  </block>
+  <block wx:else>
+    <block wx:for="{{series}}" wx:key="day">
+      <view style="display:flex;justify-content:space-between;padding:12rpx 16rpx;border-top:1px solid #f2f2f2">
+        <text>{{item.day}}</text>
+        <text style="color:#666">{{item.min}}</text>
+      </view>
+    </block>
+  </block>
+</view>
+</view>

@@ -1,0 +1,3 @@
+{ "title": "阅读30分钟", "tagName": "学习", "weight": 50, "onShelf": true }
+{ "title": "俯卧撑10组", "tagName": "健康", "weight": 30, "onShelf": true }
+{ "title": "看剧20分钟", "tagName": "娱乐", "weight": 20, "onShelf": true }

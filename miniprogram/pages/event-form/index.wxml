@@ -1,0 +1,89 @@
+<!-- 表单页：用于“新增/编辑”事件 -->
+
+<view style="padding:24rpx">
+
+<!-- 顶部说明：根据是否有 id 来显示“新增”或“编辑” -->
+<view style="font-size:28rpx;color:#666;margin-bottom:24rpx">
+  {{isEdit ? '正在编辑事件' : '新增一个事件'}}
+</view>
+
+<!-- 使用内置的表单容器，submit 时会触发 bindsubmit 对应的处理函数 -->
+<form bindsubmit="onSubmit">
+
+  <!-- 事件标题输入框 -->
+  <view style="margin-bottom:24rpx">
+    <view style="font-size:26rpx;margin-bottom:8rpx">事件名称（必填）</view>
+    <!-- name="title" 对应提交时拿到的值 -->
+    <input
+      name="title"
+      placeholder="例如：阅读30分钟"
+      value="{{form.title}}"
+      style="border:1px solid #ddd;border-radius:8rpx;padding:18rpx 20rpx;font-size:28rpx"
+    />
+  </view>
+
+<!-- tag 输入 + 备选建议（两者二选一，最终以后者为准：以输入框里的值为准） -->
+<view style="margin-bottom:24rpx">
+  <view style="font-size:26rpx;margin-bottom:8rpx">标签（必选，可输入或下方选择）</view>
+
+  <!-- 1) 自由输入：随输随存到 form.tagName，并做去空格 -->
+  <input
+    placeholder="例如：学习 / 健康 / 娱乐，也可自定义"
+    value="{{form.tagName}}"
+    bindinput="onTagInput"
+    style="border:1px solid #ddd;border-radius:8rpx;padding:18rpx 20rpx;font-size:28rpx"
+  />
+
+  <!-- 2) 候选建议：来自 tags 集合；点击即可把该 name 回填到输入框 -->
+  <scroll-view scroll-x="true" style="white-space:nowrap;margin-top:12rpx">
+    <block wx:for="{{tagNames}}" wx:key="name">
+      <view
+        data-name="{{item}}"
+        bindtap="pickSuggestion"
+        style="display:inline-block;margin-right:12rpx;border:1px solid #ddd;border-radius:999rpx;padding:8rpx 18rpx;font-size:24rpx;color:#333"
+      >{{item}}</view>
+    </block>
+  </scroll-view>
+
+  <view style="font-size:22rpx;color:#999;margin-top:8rpx">
+    保存时若该标签不存在，会自动在你的账号下创建一条标签。
+  </view>
+</view>
+
+  <!-- 权重（1-999 的整数） -->
+  <view style="margin-bottom:24rpx">
+    <view style="font-size:26rpx;margin-bottom:8rpx">权重（1-999）</view>
+    <input
+      name="weight"
+      type="number"
+      placeholder="例如：50"
+      value="{{form.weight}}"
+      style="border:1px solid #ddd;border-radius:8rpx;padding:18rpx 20rpx;font-size:28rpx"
+    />
+  </view>
+
+  <!-- 上架开关（默认上架） -->
+  <view style="margin-bottom:24rpx;display:flex;align-items:center;justify-content:space-between">
+    <view style="font-size:26rpx;">是否上架（参与抽取）</view>
+    <switch checked="{{form.onShelf}}" bindchange="onToggleShelf" />
+  </view>
+
+  <!-- 备注 -->
+  <view style="margin-bottom:24rpx">
+    <view style="font-size:26rpx;margin-bottom:8rpx">备注（可选）</view>
+    <textarea
+      name="notes"
+      value="{{form.notes}}"
+      placeholder="写点说明……"
+      style="border:1px solid #ddd;border-radius:8rpx;padding:18rpx 20rpx;font-size:28rpx;min-height:140rpx"
+    />
+  </view>
+
+  <!-- 提交按钮：type="primary" 仅用于模拟器样式；form-type="submit" 会触发 onSubmit -->
+  <button form-type="submit" type="primary">保存</button>
+
+  <!-- 返回按钮：调用 navigateBack 返回列表页 -->
+  <button type="default" bindtap="goBack" style="margin-top:16rpx">返回</button>
+
+</form>
+</view>

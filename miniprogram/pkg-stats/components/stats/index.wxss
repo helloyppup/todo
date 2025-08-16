@@ -1,0 +1,12 @@
+/* pages/stats/index.wxss */
+.chart-box {
+    height: 420rpx;
+    margin-bottom: 24rpx;
+  }
+  
+  ec-canvas, .ec-canvas {
+    /* 让实际 canvas 填满容器；否则高度为 0 就白屏 */
+    width: 100%;
+    height: 100%;
+    display: block;
+  }

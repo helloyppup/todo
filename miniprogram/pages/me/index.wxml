@@ -1,0 +1,19 @@
+<view class="wrap">
+  <view class="card">
+    <view class="title">账号信息</view>
+    <view class="row">
+      <text class="label">OpenID：</text>
+      <text class="value">{{openid || '（未获取）'}}</text>
+    </view>
+    <button size="mini" bindtap="checkLogin">获取 OpenID</button>
+  </view>
+
+  <view class="card">
+    <view class="title">默认会话时长（跟账号走）</view>
+    <view class="row">
+      <text class="label">分钟：</text>
+      <input class="input" type="number" value="{{durationMin}}" bindinput="onInputMin" />
+    </view>
+    <button type="primary" bindtap="saveDefault">保存到云端</button>
+  </view>
+</view>
